@@ -76,14 +76,14 @@ export class LendingGovernanceProposalDoc {
   @ApiProperty({
     enum: GovernanceProposalTarget,
     enumName: 'GovernanceProposalTarget',
-    description: 'Whether execution calls the controller or governance itself',
+    description: 'Contract category at the time the operation was scheduled',
     example: GovernanceProposalTarget.Controller,
   })
   target!: GovernanceProposalTarget;
 
   @ApiProperty({
     description:
-      'Contract address invoked on execute (controller or governance)',
+      'Contract address invoked on execute, as recorded by the schedule event',
   })
   targetAddress!: string;
 
@@ -109,8 +109,42 @@ export class LendingGovernanceProposalDoc {
   })
   predecessor!: string;
 
-  @ApiProperty({ description: 'Proposer account (G...) address' })
+  @ApiProperty({
+    description: 'Proposer account or contract address when known',
+  })
   proposer!: string;
+
+  @ApiProperty({
+    required: false,
+    description: 'Governance contract that emitted the schedule event',
+  })
+  governanceAddress?: string;
+
+  @ApiProperty({
+    required: false,
+    description: 'Ordered Stellar event ID of this schedule occurrence',
+  })
+  scheduleEventId?: string;
+
+  @ApiProperty({
+    required: false,
+    description: 'Governance event ID that establishes the recorded proposer',
+  })
+  proposedEventId?: string;
+
+  @ApiProperty({
+    required: false,
+    description:
+      'Ordered Stellar event ID that executed or cancelled this occurrence',
+  })
+  terminalEventId?: string;
+
+  @ApiProperty({
+    required: false,
+    description:
+      'Target category was determined from evidence at schedule time',
+  })
+  targetVerified?: boolean;
 
   @ApiProperty({
     required: false,
@@ -223,7 +257,9 @@ export class LendingGovernanceProposalDoc {
   })
   cancelledTxHash?: string;
 
-  @ApiProperty({ description: 'Cosmos DB document identifier (= operationId)' })
+  @ApiProperty({
+    description: 'Cosmos DB identifier for this schedule occurrence',
+  })
   id!: string;
 
   @ApiProperty({
@@ -238,7 +274,7 @@ export class LendingGovernanceProposalDoc {
   constructor(props?: Partial<LendingGovernanceProposalDoc>) {
     Object.assign(this, props);
     this.pk = stellarLendingPartitionKey(this.network, this.dataType);
-    this.id = this.operationId;
+    this.id = props?.id ?? this.operationId;
   }
 }
 

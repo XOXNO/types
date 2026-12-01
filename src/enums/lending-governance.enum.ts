@@ -26,6 +26,7 @@ export enum GovernanceProposalKind {
   UpgradePool = 'UpgradePool',
   DeployPositionNft = 'DeployPositionNft',
   UpgradePositionNft = 'UpgradePositionNft',
+  UpgradePriceAggregator = 'UpgradePriceAggregator',
   UpgradeController = 'UpgradeController',
   MigrateController = 'MigrateController',
   TransferCtrlOwnership = 'TransferCtrlOwnership',
@@ -38,13 +39,20 @@ export enum GovernanceProposalKind {
   RevokeGovRole = 'RevokeGovRole',
   TransferGovOwnership = 'TransferGovOwnership',
   ConfigureAssetOracle = 'ConfigureAssetOracle',
+  RelaxSpokeAssetFlags = 'RelaxSpokeAssetFlags',
+  UpgradeCurator = 'UpgradeCurator',
+  SuspendCuratorRegistrar = 'SuspendCuratorRegistrar',
+  ReassignCuratorHub = 'ReassignCuratorHub',
+  ReassignCuratorSpoke = 'ReassignCuratorSpoke',
+  SetCuratorRegistrarAdmin = 'SetCuratorRegistrarAdmin',
+  RegisterCuratorRegistrar = 'RegisterCuratorRegistrar',
   CancellerReset = 'CancellerReset',
   /** @deprecated Use `SetSwapAggregator`. */
-  SetAggregator = 'SetSwapAggregator',
+  SetAggregator = SetSwapAggregator,
   /** @deprecated Use `ConfigureAssetOracle`. */
-  ConfigureMarketOracle = 'ConfigureAssetOracle',
+  ConfigureMarketOracle = ConfigureAssetOracle,
   /** @deprecated Use `ApproveBlendPool`. */
-  ApproveToken = 'ApproveBlendPool',
+  ApproveToken = ApproveBlendPool,
   /** @deprecated Removed from live AdminOperation. */
   SetPoolTemplate = 'SetPoolTemplate',
   /** @deprecated Removed from live AdminOperation. */
@@ -62,4 +70,6 @@ export enum GovernanceProposalTarget {
   Controller = 'Controller',
   Governance = 'Governance',
   PriceAggregator = 'PriceAggregator',
+  Curator = 'Curator',
+  Unknown = 'Unknown',
 }
