@@ -4,7 +4,9 @@ const path = require('path');
 const glob = require('glob');
 
 // Track names where we generate Nest suffixes
-const renamedNames = [];
+const renamedEntries = [];
+const distDir = path.join(__dirname, 'dist');
+const esmDir = path.join(distDir, 'esm');
 
 function stripNestjsType(typeString) {
   const target = 'import("@nestjs/common").Type<';
@@ -60,7 +62,10 @@ for (const file of dtsFiles) {
       const nestBaseName = `${flatClassName}Nest_base`;
       const nestClassName = `${flatClassName}Nest`;
 
-      renamedNames.push(flatClassName);
+      renamedEntries.push({
+        name: flatClassName,
+        relJsPath: path.relative(distDir, file).replace(/\.d\.ts$/, '.js'),
+      });
 
       const flattenedBaseType = stripNestjsType(baseType);
       outputLines.push(`declare type ${flatBaseName} = ${flattenedBaseType};`);
@@ -99,20 +104,27 @@ for (const file of dtsFiles) {
   console.log(`✅ Flattened: ${file}`);
 }
 
-// Step 2: Patch JS files for runtime exports
-const jsFiles = glob.sync(path.join(__dirname, 'dist/**/*.js'));
+// Step 2: Patch CJS and ESM JS files for runtime exports
+for (const { name, relJsPath } of renamedEntries) {
+  const cjsFile = path.join(distDir, relJsPath);
+  if (!fs.existsSync(cjsFile)) continue;
 
-renamedNames.forEach((name) => {
+  const cjsCode = fs.readFileSync(cjsFile, 'utf8');
   const regex = new RegExp(`exports\\.${name} = ${name};`);
-  jsFiles.forEach((file) => {
-    const code = fs.readFileSync(file, 'utf8');
-    if (regex.test(code)) {
-      const appendLine = `\nexports.${name}Nest = ${name};\n`;
-      if (!code.includes(`exports.${name}Nest =`)) {
-        fs.appendFileSync(file, appendLine);
-      }
+  if (!regex.test(cjsCode)) continue;
+
+  if (!cjsCode.includes(`exports.${name}Nest =`)) {
+    fs.appendFileSync(cjsFile, `\nexports.${name}Nest = ${name};\n`);
+  }
+
+  const esmFile = path.join(esmDir, relJsPath);
+  if (fs.existsSync(esmFile)) {
+    const esmCode = fs.readFileSync(esmFile, 'utf8');
+    const exportLine = `export { ${name} as ${name}Nest };`;
+    if (!esmCode.includes(exportLine)) {
+      fs.appendFileSync(esmFile, `\n${exportLine}\n`);
     }
-  });
-});
+  }
+}
 
 console.log('✅ JS runtime patching complete.');

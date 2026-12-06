@@ -4,30 +4,30 @@
   "description": "Shared types and utilities for XOXNO API.",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/index.js"
     },
     "./enums": {
-      "import": "./dist/enums/index.js",
-      "require": "./dist/enums/index.js",
-      "types": "./dist/enums/index.d.ts"
+      "types": "./dist/enums/index.d.ts",
+      "import": "./dist/esm/enums/index.js",
+      "require": "./dist/enums/index.js"
     },
     "./stellar-lending": {
-      "import": "./dist/stellar-lending/index.js",
-      "require": "./dist/stellar-lending/index.js",
-      "types": "./dist/stellar-lending/index.d.ts"
+      "types": "./dist/stellar-lending/index.d.ts",
+      "import": "./dist/esm/stellar-lending/index.js",
+      "require": "./dist/stellar-lending/index.js"
     }
   },
   "types": "./dist/index.d.ts",
   "main": "./dist/index.js",
-  "module": "./dist/index.js",
+  "module": "./dist/esm/index.js",
   "files": [
     "dist/**/*"
   ],
   "sideEffects": false,
   "scripts": {
-    "build": "node generate-barrel.mjs && eslint 'src/index.ts' --fix && tsc && node strip-types.js",
+    "build": "node generate-barrel.mjs && eslint 'src/index.ts' --fix && node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc && tsc -p tsconfig.esm.json && node strip-types.js && node finalize-esm.mjs",
     "build:watch": "tsc --watch",
     "prepublishOnly": "npm run build",
     "lint": "eslint 'src/**/*.ts'",
