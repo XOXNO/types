@@ -690,6 +690,65 @@ export const CacheKeys = {
     ttl: TTLS.ONE_MINUTE / 2,
   }),
 
+  StellarLendingReserveHolders: (
+    network: StellarNetwork,
+    spokeId: number,
+    hubId: number,
+    asset: string,
+    side: string,
+  ): CacheKeyConfig => ({
+    key: `sl:${network}:holders:reserve:${spokeId}:${hubId}:${asset}:${side}`,
+    ttl: TTLS.ONE_MINUTE / 2,
+  }),
+
+  StellarLendingHubHolders: (
+    network: StellarNetwork,
+    hubId: number,
+    side: string,
+  ): CacheKeyConfig => ({
+    key: `sl:${network}:holders:hub:${hubId}:${side}`,
+    ttl: TTLS.ONE_MINUTE / 2,
+  }),
+
+  StellarLendingSpokeHolders: (
+    network: StellarNetwork,
+    spokeId: number,
+    side: string,
+  ): CacheKeyConfig => ({
+    key: `sl:${network}:holders:spoke:${spokeId}:${side}`,
+    ttl: TTLS.ONE_MINUTE / 2,
+  }),
+
+  StellarLendingPositionsPnl: (
+    network: StellarNetwork,
+    accountId: string,
+  ): CacheKeyConfig => ({
+    key: `sl:${network}:pnl:${accountId}`,
+    ttl: TTLS.ONE_MINUTE / 2,
+  }),
+
+  StellarLendingPositionsLeaderboard: (
+    network: StellarNetwork,
+    asset = '',
+    orderBy = 'Supplied',
+    orderDirection = 'desc',
+    skip = 0,
+    top = 50,
+  ): CacheKeyConfig => ({
+    key: `sl:${network}:positions:${asset}:${orderBy}:${orderDirection}:${skip}:${top}`,
+    ttl: TTLS.ONE_MINUTE / 2,
+  }),
+
+  StellarLendingUserActivity: (
+    network: StellarNetwork,
+    owner: string,
+    skip = 0,
+    top = 50,
+  ): CacheKeyConfig => ({
+    key: `sl:${network}:user-activity:${owner}:${skip}:${top}`,
+    ttl: TTLS.ONE_MINUTE / 2,
+  }),
+
   StellarLendingGovernanceProposals: (
     network: StellarNetwork,
     top: number,
